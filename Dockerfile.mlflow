@@ -1,0 +1,10 @@
+FROM python:3.10-slim
+RUN apt-get update && apt-get install -y gcc libpq-dev && rm -rf /var/lib/apt/lists/*
+RUN pip install mlflow psycopg2-binary
+EXPOSE 5000
+CMD mlflow server \
+    --backend-store-uri postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB} \
+    --serve-artifacts \
+    --artifacts-destination /mlflow/artifacts \
+    --default-artifact-root mlflow-artifacts:/ \
+    --host 0.0.0.0
